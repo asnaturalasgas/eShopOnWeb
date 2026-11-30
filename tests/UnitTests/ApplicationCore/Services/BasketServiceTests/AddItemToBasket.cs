@@ -71,8 +71,8 @@ public class AddItemToBasket
 
         var result = await basketService.AddItemToBasket(_buyerId, 1, 1.50m);
 
-        //Assert.Same(basket, result);
-        Assert.NotSame(basket,result);
+        Assert.Same(basket, result);
+        //Assert.NotSame(basket,result);
         await _mockBasketRepo.DidNotReceive().AddAsync(Arg.Any<Basket>(), Arg.Any<CancellationToken>());
     }
 }

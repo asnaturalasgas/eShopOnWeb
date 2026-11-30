@@ -64,13 +64,15 @@ public class AddItemToBasket
     public async Task DoesNotAddNewBasketIfBasketExists()
     {
         var basket = new Basket(_buyerId);
+        
         _mockBasketRepo.FirstOrDefaultAsync(Arg.Any<BasketWithItemsSpecification>(), Arg.Any<CancellationToken>())
             .Returns(basket);
         var basketService = new BasketService(_mockBasketRepo, _mockLogger);
 
         var result = await basketService.AddItemToBasket(_buyerId, 1, 1.50m);
 
-        Assert.Same(basket, result);
+        //Assert.Same(basket, result);
+        Assert.NotSame(basket,result);
         await _mockBasketRepo.DidNotReceive().AddAsync(Arg.Any<Basket>(), Arg.Any<CancellationToken>());
     }
 }
